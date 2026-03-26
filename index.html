@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="bg">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- ══ SEO ══════════════════════════════════════════════════ -->
   <title>Политически компас — Избори България 2026</title>
-  <meta name="description" content="Открий кои български партии са най-близо до твоите политически убеждения. 20 въпроса по икономика и обществена политика." />
+  <meta name="description"
+    content="Открий кои български партии са най-близо до твоите политически убеждения. 40 твърдения по икономика, труд, социална политика и геополитика." />
   <meta name="theme-color" content="#090913" />
 
   <!-- ══ Fonts ════════════════════════════════════════════════ -->
@@ -17,233 +19,235 @@
   <!-- ══ Styles ═══════════════════════════════════════════════ -->
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
-<!--
+  <!--
   ═══════════════════════════════════════════════════════════════
   APP ROOT — трите екрана живеят тук
   ═══════════════════════════════════════════════════════════════
 -->
-<main class="app" role="main">
+  <main class="app" role="main">
 
 
-  <!-- ┌─────────────────────────────────────────────────────┐
+    <!-- ┌─────────────────────────────────────────────────────┐
        │  ЕКРАН 1 — Начален (Welcome)                        │
        └─────────────────────────────────────────────────────┘ -->
-  <section id="screen-start" class="screen" aria-label="Начален екран">
-    <div class="card card--center">
+    <section id="screen-start" class="screen" aria-label="Начален екран">
+      <div class="card card--center">
 
-      <!-- Бадж -->
-      <div class="start-badge" aria-hidden="true">
-        🇧🇬 &nbsp; Избори България 2026
+        <!-- Бадж -->
+        <div class="start-badge" aria-hidden="true">
+          🇧🇬 &nbsp; Избори България 2026
+        </div>
+
+        <!-- Заглавие -->
+        <h1 class="start-title">Политически<br />Компас</h1>
+
+        <p class="start-sub">
+          Отговори на <strong>40 твърдения</strong> по икономика, данъци, труд,
+          социална политика и геополитика — и разбери кои партии споделят твоите убеждения.
+        </p>
+
+        <!-- Мета статистика -->
+        <div class="stats" aria-label="Информация за теста">
+          <div class="stat">
+            <span class="stat-icon" aria-hidden="true">📋</span>
+            <span>40 твърдения</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon" aria-hidden="true">⏱️</span>
+            <span>~12 минути</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon" aria-hidden="true">🔒</span>
+            <span>Без регистрация</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon" aria-hidden="true">🗳️</span>
+            <span>10 партии</span>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <button id="btn-start" class="btn-primary" aria-label="Стартирай теста">
+          <span>Започни теста</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <div class="divider" role="separator"></div>
+
+        <p class="disclaimer">
+          ⚠️ Координатите на партиите са базирани на публично достъпни
+          политически позиции и служат само за ориентация.
+          Резултатите не са официална политическа препоръка.
+        </p>
+
       </div>
-
-      <!-- Заглавие -->
-      <h1 class="start-title">Политически<br />Компас</h1>
-
-      <p class="start-sub">
-        Отговори на <strong>20 въпроса</strong> по икономика, социална и
-        външна политика и разбери кои партии споделят твоите убеждения.
-      </p>
-
-      <!-- Мета статистика -->
-      <div class="stats" aria-label="Информация за теста">
-        <div class="stat">
-          <span class="stat-icon" aria-hidden="true">📋</span>
-          <span>20 въпроса</span>
-        </div>
-        <div class="stat">
-          <span class="stat-icon" aria-hidden="true">⏱️</span>
-          <span>~5 минути</span>
-        </div>
-        <div class="stat">
-          <span class="stat-icon" aria-hidden="true">🔒</span>
-          <span>Без регистрация</span>
-        </div>
-        <div class="stat">
-          <span class="stat-icon" aria-hidden="true">🗳️</span>
-          <span>10 партии</span>
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <button id="btn-start" class="btn-primary" aria-label="Стартирай теста">
-        <span>Започни теста</span>
-        <span aria-hidden="true">→</span>
-      </button>
-
-      <div class="divider" role="separator"></div>
-
-      <p class="disclaimer">
-        ⚠️ Координатите на партиите са базирани на публично достъпни
-        политически позиции и служат само за ориентация.
-        Резултатите не са официална политическа препоръка.
-      </p>
-
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ┌─────────────────────────────────────────────────────┐
+    <!-- ┌─────────────────────────────────────────────────────┐
        │  ЕКРАН 2 — Тест (Quiz)                              │
        └─────────────────────────────────────────────────────┘ -->
-  <section id="screen-quiz" class="screen" aria-label="Въпроси">
+    <section id="screen-quiz" class="screen" aria-label="Въпроси">
 
-    <!-- Хедър: брояч + прогрес -->
-    <div class="quiz-header">
-      <div class="quiz-meta">
-        <span>
-          Въпрос&nbsp;
-          <strong id="question-num">1</strong>
-          &nbsp;от&nbsp;
-          <strong id="question-total">20</strong>
+      <!-- Хедър: брояч + прогрес -->
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <span>
+            Въпрос&nbsp;
+            <strong id="question-num">1</strong>
+            &nbsp;от&nbsp;
+            <strong id="question-total">40</strong>
+          </span>
+          <span id="progress-text" aria-hidden="true">0%</span>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+          aria-label="Напредък">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Въпрос -->
+      <div id="question-card" class="card slide-in">
+        <!-- Ос-тагче (Икономика / Социална) -->
+        <span id="axis-tag" class="axis-tag" data-axis="x" aria-label="Икономика">
+          📈 Икономика
         </span>
-        <span id="progress-text" aria-hidden="true">0%</span>
+
+        <p id="question-text" aria-live="polite">
+          Зареждане…
+        </p>
       </div>
 
-      <div
-        class="progress-track"
-        role="progressbar"
-        aria-valuenow="0"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        aria-label="Напредък"
-      >
-        <div id="progress-fill"></div>
+      <!-- Бутони за отговор -->
+      <div class="card card--compact">
+        <div class="answers-grid" role="group" aria-label="Изберете степента на съгласие">
+
+          <button id="btn-sa" class="answer-btn" data-multiplier="1.0" aria-label="Напълно съгласен">
+            <span class="btn-emoji" aria-hidden="true">✅</span>
+            Напълно съгласен
+          </button>
+
+          <button id="btn-pa" class="answer-btn" data-multiplier="0.5" aria-label="По-скоро съгласен">
+            <span class="btn-emoji" aria-hidden="true">👍</span>
+            По-скоро съгласен
+          </button>
+
+          <button id="btn-pd" class="answer-btn" data-multiplier="-0.5" aria-label="По-скоро несъгласен">
+            <span class="btn-emoji" aria-hidden="true">👎</span>
+            По-скоро несъгласен
+          </button>
+
+          <button id="btn-sd" class="answer-btn" data-multiplier="-1.0" aria-label="Напълно несъгласен">
+            <span class="btn-emoji" aria-hidden="true">❌</span>
+            Напълно несъгласен
+          </button>
+
+        </div>
       </div>
-    </div>
 
-    <!-- Въпрос -->
-    <div id="question-card" class="card slide-in">
-      <!-- Ос-тагче (Икономика / Социална) -->
-      <span id="axis-tag" class="axis-tag" data-axis="x" aria-label="Икономика">
-        📈 Икономика
-      </span>
-
-      <p id="question-text" aria-live="polite">
-        Зареждане…
-      </p>
-    </div>
-
-    <!-- Бутони за отговор -->
-    <div class="card card--compact">
-      <div
-        class="answers-grid"
-        role="group"
-        aria-label="Изберете степента на съгласие"
-      >
-
-        <button
-          id="btn-sa"
-          class="answer-btn"
-          data-multiplier="1.0"
-          aria-label="Напълно съгласен"
-        >
-          <span class="btn-emoji" aria-hidden="true">✅</span>
-          Напълно съгласен
-        </button>
-
-        <button
-          id="btn-pa"
-          class="answer-btn"
-          data-multiplier="0.5"
-          aria-label="По-скоро съгласен"
-        >
-          <span class="btn-emoji" aria-hidden="true">👍</span>
-          По-скоро съгласен
-        </button>
-
-        <button
-          id="btn-pd"
-          class="answer-btn"
-          data-multiplier="-0.5"
-          aria-label="По-скоро несъгласен"
-        >
-          <span class="btn-emoji" aria-hidden="true">👎</span>
-          По-скоро несъгласен
-        </button>
-
-        <button
-          id="btn-sd"
-          class="answer-btn"
-          data-multiplier="-1.0"
-          aria-label="Напълно несъгласен"
-        >
-          <span class="btn-emoji" aria-hidden="true">❌</span>
-          Напълно несъгласен
-        </button>
-
-      </div>
-    </div>
-
-  </section>
+    </section>
 
 
-  <!-- ┌─────────────────────────────────────────────────────┐
+    <!-- ┌─────────────────────────────────────────────────────┐
        │  ЕКРАН 3 — Резултати (Results)                      │
        └─────────────────────────────────────────────────────┘ -->
-  <section id="screen-results" class="screen" aria-label="Резултати">
+    <section id="screen-results" class="screen" aria-label="Резултати">
 
-    <!-- Заглавна карта -->
-    <div class="card card--center" style="padding: 24px 32px;">
-      <h2>🗺️ Твоят политически профил</h2>
-      <p style="font-size: 0.88rem; margin-top: 6px;">
-        Ето позицията ти на политическата карта и кои партии са най-близо до теб.
-      </p>
-    </div>
-
-    <!-- SVG Компасна диаграма -->
-    <div class="compass-wrapper" aria-label="Компасна диаграма">
-      <svg
-        id="compass-svg"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      ></svg>
-    </div>
-
-    <!-- Победител -->
-    <div class="card winner-card" aria-live="polite">
-      <p class="winner-label">🏆 Най-близка до теб партия</p>
-      <h2 id="match-party"></h2>
-      <p id="match-desc"></p>
-    </div>
-
-    <!-- Координати -->
-    <p class="section-label">Твоите координати</p>
-    <div class="coords-grid">
-      <div class="coord-tile">
-        <p class="coord-axis">Икономическа ос</p>
-        <p class="coord-val" id="coord-x" aria-label="Икономическа координата">+0</p>
-        <p class="coord-desc" id="label-x">Център</p>
+      <!-- Заглавна карта -->
+      <div class="card card--center" style="padding: 24px 32px;">
+        <h2>🗺️ Твоят политически профил</h2>
+        <p style="font-size: 0.88rem; margin-top: 6px;">
+          Ето позицията ти на политическата карта и кои партии са най-близо до теб.
+        </p>
       </div>
-      <div class="coord-tile">
-        <p class="coord-axis">Социална / Геопол. ос</p>
-        <p class="coord-val" id="coord-y" aria-label="Социална координата">+0</p>
-        <p class="coord-desc" id="label-y">Неутрално</p>
+
+      <!-- SVG Компасна диаграма -->
+      <div class="compass-wrapper" aria-label="Компасна диаграма">
+        <svg id="compass-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
       </div>
-    </div>
 
-    <!-- Класиране -->
-    <p class="section-label">Класиране на всички партии</p>
-    <div id="ranking-list" role="list" aria-label="Класиране на партиите">
-      <!-- Попълва се от app.js -->
-    </div>
+      <!-- Победител -->
+      <div class="card winner-card" aria-live="polite">
+        <p class="winner-label">🏆 Най-близка до теб партия</p>
+        <h2 id="match-party"></h2>
+        <p id="match-desc"></p>
+      </div>
 
-    <!-- Рестарт -->
-    <button id="btn-restart" class="btn-secondary" aria-label="Направи теста отново">
-      ↩&nbsp; Започни отначало
-    </button>
+      <!-- Координати -->
+      <p class="section-label">Твоите координати</p>
+      <div class="coords-grid">
+        <div class="coord-tile">
+          <p class="coord-axis">Икономическа ос</p>
+          <p class="coord-val" id="coord-x" aria-label="Икономическа координата">+0</p>
+          <p class="coord-desc" id="label-x">Център</p>
+        </div>
+        <div class="coord-tile">
+          <p class="coord-axis">Социална / Геопол. ос</p>
+          <p class="coord-val" id="coord-y" aria-label="Социална координата">+0</p>
+          <p class="coord-desc" id="label-y">Неутрално</p>
+        </div>
+      </div>
 
-  </section>
+      <!-- Класиране -->
+      <p class="section-label">Класиране на всички партии</p>
+      <div id="ranking-list" role="list" aria-label="Класиране на партиите">
+        <!-- Попълва се от app.js -->
+      </div>
+
+      <!-- Рестарт + Сподели -->
+      <div class="results-actions">
+        <button id="btn-restart" class="btn-secondary" aria-label="Направи теста отново">
+          ↩&nbsp; Отново
+        </button>
+
+        <button id="btn-share" class="btn-share" aria-label="Сподели резултата">
+          <span aria-hidden="true">📤</span>
+          Сподели резултата
+        </button>
+      </div>
+
+      <!-- Toast нотификация -->
+      <div id="share-toast" class="share-toast" role="status" aria-live="polite"></div>
+
+    </section>
 
 
-</main>
+  </main>
 
-<!--
-  Зареждаме data.js (ако съществува от предишна версия — ще бъде
-  игнориран, тъй като app.js съдържа всичко нужно).
-  Важно: app.js се зарежда СЛЕД HTML елементите, за да може да ги намери.
+  <!--
+  ═══════════════════════════════════════════════════════════════
+  АВТОРСКИ ФУТЪР — извън main, долу на страницата
+  ═══════════════════════════════════════════════════════════════
 -->
-<script src="app.js"></script>
+  <footer class="site-footer" role="contentinfo">
+
+    <!-- Бутон за дарение -->
+    <a id="btn-donate" class="btn-donate" href="https://revolut.me/stefko9y2z" target="_blank" rel="noopener noreferrer"
+      aria-label="Подкрепи проекта чрез Revolut">
+      <span class="donate-icon" aria-hidden="true">☕</span>
+      <span class="donate-text">
+        <span class="donate-main">Buy me a coffee</span>
+      </span>
+      <span class="donate-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <!-- Авторски кредит -->
+    <div class="footer-credit">
+      <span>Създаден от</span>
+      <strong class="footer-author">Стефко Николаев</strong>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span>Избори 2026</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span>Данните са ориентировъчни</span>
+    </div>
+
+  </footer>
+
+  <script src="app.js"></script>
 </body>
+
 </html>

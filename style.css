@@ -539,3 +539,159 @@ p { line-height: 1.65; color: var(--text-2); }
   .card { padding: 18px 14px; }
   h1 { font-size: 1.7rem; }
 }
+
+/* ── 17. Footer — Автор и Бутон за дарение ────────────────── */
+
+.site-footer {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-donate {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 1px solid rgba(99, 102, 241, 0.30);
+  border-radius: var(--r-lg);
+  padding: 14px 22px;
+  text-decoration: none;
+  color: var(--text-1);
+  width: 100%;
+  max-width: 420px;
+  transition: transform var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+  position: relative;
+  overflow: hidden;
+}
+.btn-donate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.btn-donate:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.60);
+  box-shadow: 0 6px 30px rgba(99, 102, 241, 0.22);
+}
+.btn-donate:active { transform: scale(0.99); }
+
+.donate-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.55));
+}
+.donate-text { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.donate-main { font-size: 0.98rem; font-weight: var(--fw-bold); color: var(--text-1); }
+.donate-sub  { font-size: 0.73rem; color: var(--text-2); letter-spacing: 0.01em; }
+.donate-arrow {
+  font-size: 1.1rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform var(--t-fast);
+}
+.btn-donate:hover .donate-arrow { transform: translateX(4px); }
+
+.footer-credit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.74rem;
+  color: var(--text-3);
+}
+.footer-author { color: var(--text-2); font-weight: var(--fw-bold); }
+.footer-dot    { color: var(--text-3); font-size: 0.65rem; }
+
+@media (max-width: 480px) {
+  .btn-donate  { max-width: 100%; }
+  .donate-main { font-size: 0.88rem; }
+}
+
+/* ── 18. Share бутон и Results actions ────────────────────── */
+
+/* Ред с двата бутона (Отново + Сподели) */
+.results-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.results-actions .btn-secondary { flex: 1; justify-content: center; }
+
+/* Share бутон */
+.btn-share {
+  flex: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: linear-gradient(135deg, #059669, #047857);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: var(--fw-bold);
+  border: none;
+  border-radius: var(--r-md);
+  padding: 13px 20px;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 20px rgba(5, 150, 105, 0.40);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+  white-space: nowrap;
+}
+.btn-share:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 32px rgba(5, 150, 105, 0.60);
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+.btn-share:active { transform: scale(0.98); }
+
+/* ── 19. Toast нотификация ─────────────────────────────────── */
+
+.share-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(15, 15, 30, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: var(--r-lg);
+  color: var(--text-1);
+  font-size: 0.9rem;
+  font-weight: var(--fw-medium);
+  padding: 13px 24px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease, transform 260ms ease;
+  z-index: 9999;
+  white-space: nowrap;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.share-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 480px) {
+  .results-actions { flex-direction: column; }
+  .results-actions .btn-secondary,
+  .btn-share { flex: unset; width: 100%; }
+}
+
+/* ─── край на style.css ──────────────────────────────────── */
